@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "A dummy password used by the masking tests and a local-storage key name; neither is a credential."
+regexes = ['''pw-4d8f-secret''', '''quietdb\.tabs\.v1''']

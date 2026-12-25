@@ -1,0 +1,17 @@
+[package]
+name = "quietdb"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A lean, quiet database client"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+quietdb-core = { path = "../crates/quietdb-core" }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
+tokio = { version = "1", features = ["rt-multi-thread"] }

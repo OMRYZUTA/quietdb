@@ -1,0 +1,24 @@
+[package]
+name = "quietdb-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait = "0.1"
+csv = "1.4"
+futures-util = "0.3"
+security-framework = "3"
+mysql_async = { version = "0.37", default-features = false, features = ["default-rustls"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "process"] }
+tokio-postgres = "0.7"
+tokio-postgres-rustls = "0.14"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+socket2 = "0.6"

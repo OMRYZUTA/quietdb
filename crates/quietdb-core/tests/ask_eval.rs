@@ -10,6 +10,9 @@ use quietdb_core::ai::{self, PromptInput};
 use quietdb_core::driver::CancelFlag;
 use quietdb_core::model::{CatalogColumn, CatalogEntry, TableKind};
 
+/// Tells the model where partner accounts live, so a question about them has a database to point at.
+const EVAL_NOTE: &str = "Partner accounts live in the shop_db database, reached through the connection Shop prod.";
+
 fn table(name: &str, cols: &[(&str, &str)]) -> CatalogEntry {
     CatalogEntry {
         schema: "shop".into(),
@@ -102,7 +105,7 @@ fn shops_db() -> Vec<CatalogEntry> {
             "shops_partner_accounts",
             &[("shop_id", "bigint"), ("partner_account_id", "character varying")],
         ),
-        t("product_configs", &[("shop_url", "text"), ("config_type", "text")]),
+        t("shop_settings", &[("shop_url", "text"), ("config_type", "text")]),
     ]
 }
 
@@ -137,7 +140,7 @@ async fn ask_failed(
         database,
         catalog: &catalog,
         samples: &samples,
-        note: ai::DEFAULT_NOTE,
+        note: EVAL_NOTE,
         connections: &connections,
         question,
         failed_with,
@@ -151,7 +154,7 @@ async fn ask_failed(
     Some(ai::parse_answer(&out).expect("parseable answer"))
 }
 
-/// Captain feedback: asking about Partner accounts on the sample shop
+/// Asking about Partner accounts on the sample shop
 /// database answered with orders by status.
 #[tokio::test]
 async fn partner_question_on_the_shop_database_is_declined_not_answered_with_orders() {
@@ -166,7 +169,7 @@ async fn partner_question_on_the_shop_database_is_declined_not_answered_with_ord
         a.missing
     );
     assert!(
-        a.where_to_look.contains("shop_db") || a.where_to_look.contains("Shop configuration"),
+        a.where_to_look.contains("shop_db") || a.where_to_look.contains("Shop prod"),
         "{}",
         a.where_to_look
     );
@@ -214,7 +217,7 @@ async fn partner_question_where_the_tables_exist_is_answered_about_accounts() {
     );
 }
 
-/// Captain's ask: when the Ask box holds a SQL query with a mistake, suggest the fix.
+/// When the Ask box holds a SQL query with a mistake, suggest the fix.
 #[tokio::test]
 async fn a_query_with_a_misspelled_table_gets_a_corrected_query() {
     let Some(a) = ask_failed(
@@ -233,7 +236,7 @@ async fn a_query_with_a_misspelled_table_gets_a_corrected_query() {
     assert!(a.aggregation.is_empty());
 }
 
-/// Captain's ask: plain words that start with a SQL word are still a question.
+/// Plain words that start with a SQL word are still a question.
 #[tokio::test]
 async fn words_that_start_with_a_sql_word_are_answered_as_a_question() {
     let Some(a) = ask_failed(

@@ -59,7 +59,7 @@ describe("loadConnections", () => {
 });
 
 describe("askToConsole", () => {
-  // Intent (captain feedback): an Ask tab can be turned into a regular query tab
+  // Intent: an Ask tab can be turned into a regular query tab
   // that keeps the current query and its result.
   it("replaces the Ask tab in place by a console with its query and result", async () => {
     stored = [conn("a", false)];
@@ -85,7 +85,7 @@ describe("askToConsole", () => {
 });
 
 describe("closing several tabs", () => {
-  // Intent (captain ask): tabs offer "Close other tabs" and "Close all tabs" beside the single
+  // Intent: tabs offer "Close other tabs" and "Close all tabs" beside the single
   // close, and a tab with unsubmitted changes is kept the way the single close keeps it.
 
   beforeEach(async () => {
@@ -149,7 +149,7 @@ describe("closing several tabs", () => {
 });
 
 describe("windowState", () => {
-  // Intent (brief): the issue report lists the open tabs and the errors they show, but never
+  // Intent: the issue report lists the open tabs and the errors they show, but never
   // query result rows; console text stays out too, since the server log already masks it.
   it("lists each tab with the error it shows, without its SQL or rows", async () => {
     stored = [conn("a", false)];

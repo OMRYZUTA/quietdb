@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   release:
-    Sample161-on: macos-14
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1

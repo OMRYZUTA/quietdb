@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { looksLikeSql } from "./askInput";
 
-// Captain's ask: the Ask pane tells SQL from plain words.
+// The Ask pane tells SQL from plain words.
 describe("looksLikeSql", () => {
   it("accepts statements, including after comments and in any case", () => {
     expect(looksLikeSql("SELECT status, count(*) FROM shop.orders GROUP BY status")).toBe(true);

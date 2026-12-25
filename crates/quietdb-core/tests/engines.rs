@@ -969,7 +969,7 @@ async fn api_round_trip() {
     }
 }
 
-/// The Ask tab's own session (plan LEAN-3): read-only whatever the connection
+/// The Ask tab's own session: read-only whatever the connection
 /// says, a 30-second statement limit, and only statements that read.
 #[tokio::test]
 async fn ask_runs_read_only_with_a_thirty_second_limit() {

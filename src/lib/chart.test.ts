@@ -3,7 +3,7 @@ import { niceTicks, resolveChart } from "./chart";
 import type { ColumnMeta, StatementResult, ValueKind } from "./types";
 
 // Intent: the AI's chart suggestion is checked against the aggregation's real
-// columns, and falls back to a table when it cannot be drawn (plan LEAN-3).
+// columns, and falls back to a table when it cannot be drawn.
 function result(cols: [string, ValueKind][], rows: (string | null)[][]): StatementResult {
   const columns: ColumnMeta[] = cols.map(([name, kind]) => ({ name, kind, typeName: kind }));
   return { sql: "", columns, rows, truncated: false, affected: null, elapsedMs: 1, rerunnable: true };

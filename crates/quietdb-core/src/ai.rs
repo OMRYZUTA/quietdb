@@ -471,7 +471,7 @@ mod tests {
             ),
             entry(
                 "public",
-                "product_configs",
+                "shop_settings",
                 &[("shop_url", "text"), ("config_type", "text")],
             ),
         ]
@@ -489,7 +489,7 @@ mod tests {
         assert_eq!(
             text,
             "public.shops(id bigint, shop_url text, platform text [e.g. shopify | magento], status text, live_at timestamp without time zone)\n\
-             public.product_configs(shop_url text, config_type text)\n"
+             public.shop_settings(shop_url text, config_type text)\n"
         );
     }
 
@@ -577,7 +577,7 @@ mod tests {
         assert!(parse_answer("not json").unwrap_err().to_string().contains("not JSON"));
     }
 
-    /// Intent (captain feedback): a question the open database cannot answer
+    /// Intent: a question the open database cannot answer
     /// must come back as "cannot answer" naming what is missing, never as SQL
     /// about something else.
     #[test]

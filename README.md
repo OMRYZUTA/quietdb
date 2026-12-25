@@ -5,6 +5,20 @@ DataGrip loop (find a table or column, look at data, edit it safely, copy it, ex
 it) and nothing else. It starts in about half a second, ships as a ~6 MB app, and has no
 telemetry, update checks or notifications.
 
+## Install
+
+Download the latest `.dmg` from the [Releases](../../releases) page, open it and drag QuietDB
+to Applications. The app is ad-hoc signed, not notarized, so macOS blocks the first launch:
+open **System Settings → Privacy & Security**, find the message about QuietDB and press
+**Open Anyway**. Later launches open normally. To build from source instead, see below.
+
+## Privacy
+
+QuietDB has no telemetry, no update checks and no notifications, and it never sends your data
+anywhere on its own. Passwords stay in the macOS Keychain. The only network traffic is to the
+databases you connect to and, if you use the Ask tab, to Claude through your own Claude Code
+sign-in, which receives table and column names (and optionally a few sample values).
+
 ## Features
 
 - **Connections**: add, edit, test and delete. Passwords live in the macOS Keychain, never in
@@ -32,7 +46,7 @@ telemetry, update checks or notifications.
   regular tab" turns the Ask tab into an ordinary console with the query and its result. The
   box also takes SQL: a valid read query runs as written, one with a mistake gets a suggested
   fix (shown, not run), and anything else is treated as a question. The
-  team note (`shop.md`, editable via Context) is sent with every question.
+  context note (`shop.md`, editable via Context) is sent with every question.
 - **Results grid**: virtualized rows and columns, sort, filter, resize (double-click an edge to
   fit). Table tabs page through data with server-side `WHERE` / `ORDER BY`, ordered by primary
   key by default.
@@ -120,5 +134,5 @@ Dialect quoting lives in `dialect.rs`.
 Connections (without passwords), query history (`history.jsonl`), the diagnostic log
 (`log.jsonl`, newest 2000 entries) and saved issue reports (`reports/`) are stored in
 `~/Library/Application Support/dev.quietdb.desktop/`. Passwords are generic-password items
-in the login Keychain under the service `dev.quietdb.desktop`. The Ask tab's team note is
+in the login Keychain under the service `dev.quietdb.desktop`. The Ask tab's context note is
 `context/shop.md` in the same folder (shipped default: `context/shop.md`).

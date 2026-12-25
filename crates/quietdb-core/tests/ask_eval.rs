@@ -154,8 +154,8 @@ async fn ask_failed(
     Some(ai::parse_answer(&out).expect("parseable answer"))
 }
 
-/// Asking about Partner accounts on the sample shop
-/// database answered with orders by status.
+/// A question about partner accounts on the shop database is declined, not
+/// answered with orders.
 #[tokio::test]
 async fn partner_question_on_the_shop_database_is_declined_not_answered_with_orders() {
     let Some(a) = ask("how many partner accounts with more then  10 shops we have?").await else {

@@ -17,7 +17,10 @@ open **System Settings → Privacy & Security**, find the message about QuietDB 
 QuietDB has no telemetry, no update checks and no notifications, and it never sends your data
 anywhere on its own. Passwords stay in the macOS Keychain. The only network traffic is to the
 databases you connect to and, if you use the Ask tab, to Claude through your own Claude Code
-sign-in, which receives table and column names (and optionally a few sample values).
+sign-in. Each question sends Claude the question, the context note, the server version, the
+table and column names of the open database (and optionally a few sample values), the name,
+engine and database of every saved connection, your current query and its edited text, and
+the SQL error text when a query failed. Passwords are never sent.
 
 ## Features
 
@@ -73,7 +76,7 @@ sign-in, which receives table and column names (and optionally a few sample valu
   written.
 - Light and dark themes follow macOS. `⇧⌘/` lists every shortcut.
 
-## Install
+## Build from source
 
 Requirements: macOS 12+, [mise](https://mise.jdx.dev) (pins Rust and Node via `mise.toml`), and
 Xcode command line tools.

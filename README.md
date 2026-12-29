@@ -132,6 +132,10 @@ statement, stream rows, introspect, and report column origins. To add an engine 
 next), add an `Engine` variant, implement `DbSession`, and wire it in `driver::connect`.
 Dialect quoting lives in `dialect.rs`.
 
+## Contributing
+
+Contributions are welcome: bug reports, fixes, new engines and documentation. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and open an issue before starting a large change. Every pull request to `main` needs an approving review from the maintainer before it merges, and participation follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
 ## Data
 
 Connections (without passwords), query history (`history.jsonl`), the diagnostic log
